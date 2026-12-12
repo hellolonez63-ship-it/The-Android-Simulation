@@ -29,27 +29,21 @@ const V = {
 };
 
 /* ---------- canvas texture helpers ---------- */
+const GOOGLE_G_PATH = new Path2D(
+  'M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z'
+);
 function makeGLogoTexture(color, mirroredForBack = false) {
   const c = document.createElement('canvas'); c.width = c.height = 256;
   const x = c.getContext('2d');
-  // A vector-drawn Google G mark, not a font glyph. The ring, open right side,
-  // and crossbar reproduce the brand silhouette while remaining monochrome.
+  // Official Google G silhouette, rendered tone-on-tone for each Pixel finish.
+  // The rear-facing plane reverses texture X, so pre-flip its texture here.
   if (mirroredForBack) { x.translate(256, 0); x.scale(-1, 1); }
   x.fillStyle = `#${color.toString(16).padStart(6, '0')}`;
-  x.beginPath();
-  x.arc(128, 128, 110, 0, Math.PI * 2);
-  x.arc(128, 128, 68, 0, Math.PI * 2, true);
-  x.fill('evenodd');
-  // Open the ring at the right, then bridge it with Google's signature bar.
-  x.globalCompositeOperation = 'destination-out';
-  x.beginPath();
-  x.moveTo(128, 128);
-  x.arc(128, 128, 128, -Math.PI / 4, Math.PI / 4);
-  x.closePath();
-  x.fill();
-  x.globalCompositeOperation = 'source-over';
-  x.fillStyle = `#${color.toString(16).padStart(6, '0')}`;
-  x.fillRect(128, 108, 112, 40);
+  x.save();
+  x.translate(14, 14);
+  x.scale(9.5, 9.5);
+  x.fill(GOOGLE_G_PATH);
+  x.restore();
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
