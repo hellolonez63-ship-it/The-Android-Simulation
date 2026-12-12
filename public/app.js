@@ -95,32 +95,55 @@ function applyWallpaper(id) {
 
 /* ---------------- App registry ---------------- */
 const APPS = [
-  { id: 'phone',    name: 'Phone',    icon: '📞', bg: 'linear-gradient(135deg,#34c759,#1d9e46)' },
-  { id: 'messages', name: 'Messages', icon: '💬', bg: 'linear-gradient(135deg,#42a5f5,#1e88e5)' },
-  { id: 'camera',   name: 'Camera',   icon: '📷', bg: 'linear-gradient(135deg,#424242,#212121)' },
-  { id: 'photos',   name: 'Photos',   icon: '🌸', bg: 'linear-gradient(135deg,#ab47bc,#8e24aa)' },
-  { id: 'chrome',   name: 'Chrome',   icon: '🌐', bg: 'linear-gradient(135deg,#4285f4,#34a853)' },
-  { id: 'gmail',    name: 'Gmail',    icon: '✉️', bg: 'linear-gradient(135deg,#ea4335,#c5221f)' },
-  { id: 'maps',     name: 'Maps',     icon: '🗺️', bg: 'linear-gradient(135deg,#66bb6a,#2e7d32)' },
-  { id: 'clock',    name: 'Clock',    icon: '🕐', bg: 'linear-gradient(135deg,#5c6bc0,#3949ab)' },
-  { id: 'calc',     name: 'Calculator', icon: '🧮', bg: 'linear-gradient(135deg,#ffa726,#fb8c00)' },
-  { id: 'weather',  name: 'Weather',  icon: '☀️', bg: 'linear-gradient(135deg,#29b6f6,#0288d1)' },
-  { id: 'music',    name: 'Music',    icon: '🎵', bg: 'linear-gradient(135deg,#ec407a,#d81b60)' },
-  { id: 'files',    name: 'Files',    icon: '📁', bg: 'linear-gradient(135deg,#ffb300,#ff8f00)' },
-  { id: 'store',    name: 'Play Store', icon: '▶️', bg: 'linear-gradient(135deg,#00acc1,#00838f)' },
-  { id: 'keep',     name: 'Keep',     icon: '📝', bg: 'linear-gradient(135deg,#fdd835,#fbc02d)' },
-  { id: 'drive',    name: 'Drive',    icon: '💾', bg: 'linear-gradient(135deg,#9ccc65,#558b2f)' },
-  { id: 'youtube',  name: 'YouTube',  icon: '📺', bg: 'linear-gradient(135deg,#ef5350,#c62828)' },
-  { id: 'calendar', name: 'Calendar', icon: '📅', bg: 'linear-gradient(135deg,#7986cb,#3f51b5)' },
-  { id: 'settings', name: 'Settings', icon: '⚙️', bg: 'linear-gradient(135deg,#78909c,#546e7a)' },
+  { id: 'phone', name: 'Phone', icon: 'phone', bg: 'linear-gradient(135deg,#34c759,#1d9e46)' },
+  { id: 'messages', name: 'Messages', icon: 'messages', bg: 'linear-gradient(135deg,#42a5f5,#1e88e5)' },
+  { id: 'camera', name: 'Camera', icon: 'camera', bg: 'linear-gradient(135deg,#424242,#212121)' },
+  { id: 'photos', name: 'Photos', icon: 'photos', bg: 'linear-gradient(135deg,#ab47bc,#8e24aa)' },
+  { id: 'chrome', name: 'Chrome', icon: 'chrome', bg: 'linear-gradient(135deg,#4285f4,#34a853)' },
+  { id: 'gmail', name: 'Gmail', icon: 'mail', bg: 'linear-gradient(135deg,#ea4335,#c5221f)' },
+  { id: 'maps', name: 'Maps', icon: 'maps', bg: 'linear-gradient(135deg,#66bb6a,#2e7d32)' },
+  { id: 'clock', name: 'Clock', icon: 'clock', bg: 'linear-gradient(135deg,#5c6bc0,#3949ab)' },
+  { id: 'calc', name: 'Calculator', icon: 'calculator', bg: 'linear-gradient(135deg,#ffa726,#fb8c00)' },
+  { id: 'weather', name: 'Weather', icon: 'weather', bg: 'linear-gradient(135deg,#29b6f6,#0288d1)' },
+  { id: 'music', name: 'Music', icon: 'music', bg: 'linear-gradient(135deg,#ec407a,#d81b60)' },
+  { id: 'files', name: 'Files', icon: 'files', bg: 'linear-gradient(135deg,#ffb300,#ff8f00)' },
+  { id: 'store', name: 'Play Store', icon: 'store', bg: 'linear-gradient(135deg,#00acc1,#00838f)' },
+  { id: 'keep', name: 'Keep', icon: 'keep', bg: 'linear-gradient(135deg,#fdd835,#fbc02d)' },
+  { id: 'drive', name: 'Drive', icon: 'drive', bg: 'linear-gradient(135deg,#9ccc65,#558b2f)' },
+  { id: 'youtube', name: 'YouTube', icon: 'youtube', bg: 'linear-gradient(135deg,#ef5350,#c62828)' },
+  { id: 'calendar', name: 'Calendar', icon: 'calendar', bg: 'linear-gradient(135deg,#7986cb,#3f51b5)' },
+  { id: 'settings', name: 'Settings', icon: 'settings', bg: 'linear-gradient(135deg,#78909c,#546e7a)' },
 ];
+const APP_ICON_PATHS = {
+  phone: 'M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.56 3.57.56a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.56 3.57a1 1 0 01-.25 1.02z',
+  messages: 'M20 2H4a2 2 0 00-2 2v18l4-4h14a2 2 0 002-2V4a2 2 0 00-2-2zM7 11h10v2H7zm0-4h10v2H7z',
+  camera: 'M12 12a3.2 3.2 0 100 6.4 3.2 3.2 0 000-6.4zm8-5h-3.17l-1.83-2h-6L7.17 7H4a2 2 0 00-2 2v10a2 2 0 002 2h16a2 2 0 002-2V9a2 2 0 00-2-2zm-8 13a5 5 0 110-10 5 5 0 010 10z',
+  photos: 'M12 3a4 4 0 00-4 4c0 2 4 5 4 5s4-3 4-5a4 4 0 00-4-4zm0 18a4 4 0 004-4c0-2-4-5-4-5s-4 3-4 5a4 4 0 004 4zm9-9a4 4 0 00-4-4c-2 0-5 4-5 4s3 4 5 4a4 4 0 004-4zM3 12a4 4 0 004 4c2 0 5-4 5-4S9 8 7 8a4 4 0 00-4 4z',
+  chrome: 'M12 2a10 10 0 00-8.66 5h5.9a5.8 5.8 0 018.93 1.6l2.95-5.1A9.95 9.95 0 0012 2zm-8.66 5A10 10 0 0012 22l2.95-5.1a5.8 5.8 0 01-5.02-8.3zm8.66 15a10 10 0 009.95-9h-5.9a5.8 5.8 0 01-7.4 4zM12 8a4 4 0 100 8 4 4 0 000-8z',
+  mail: 'M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5z',
+  maps: 'M12 2a8 8 0 00-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 00-8-8zm0 11a3 3 0 110-6 3 3 0 010 6z',
+  clock: 'M12 2a10 10 0 100 20 10 10 0 000-20zm1 11h5v-2h-4V5h-2v7a1 1 0 001 1z',
+  calculator: 'M19 2H5a2 2 0 00-2 2v16a2 2 0 002 2h14a2 2 0 002-2V4a2 2 0 00-2-2zm-1 5H6V5h12zm-8 4H7V9h3zm5 0h-3V9h3zm-5 4H7v-2h3zm5 0h-3v-2h3zm-5 4H7v-2h3zm5 0h-3v-2h3z',
+  weather: 'M6 19a5 5 0 010-10 7 7 0 0113.5 2A4 4 0 0119 19H6zm6-17v3m-8 1l2 2m16-2l-2 2M3 13H1m22 0h-2',
+  music: 'M12 3v12.3a4 4 0 11-2-3.46V6l10-2v11.3a4 4 0 11-2-3.46V3z',
+  files: 'M10 4l2 2h8a2 2 0 012 2v10a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2z',
+  store: 'M4 3v18l17-9L4 3zm2 3.4L16.8 12 6 17.6z',
+  keep: 'M12 2a7 7 0 00-4 12.74V18h8v-3.26A7 7 0 0012 2zm-3 18h6v2H9z',
+  drive: 'M8.5 3h6l7 12h-6zM6.8 6L2 15l3 5h6l-3-5 4-7zM11 15h11l-3 5H8z',
+  youtube: 'M21.6 7.2a2.5 2.5 0 00-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4a2.5 2.5 0 00-1.8 1.8A26 26 0 002 12a26 26 0 00.4 4.8 2.5 2.5 0 001.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 001.8-1.8A26 26 0 0022 12a26 26 0 00-.4-4.8zM10 15V9l5 3z',
+  calendar: 'M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2zm0 16H5V9h14zm-9-8H7v3h3zm5 0h-3v3h3z',
+  settings: 'M19.4 13a7.7 7.7 0 000-2l2-1.6-2-3.4-2.4 1a7.5 7.5 0 00-1.7-1L15 3h-4l-.4 3a7.5 7.5 0 00-1.7 1l-2.4-1-2 3.4L6.5 11a7.7 7.7 0 000 2l-2 1.6 2 3.4 2.4-1a7.5 7.5 0 001.7 1l.4 3h4l.4-3a7.5 7.5 0 001.7-1l2.4 1 2-3.4zM13 15a3 3 0 110-6 3 3 0 010 6z',
+};
+function appGlyph(name, size = 28) {
+  return `<svg aria-hidden="true" viewBox="0 0 24 24" width="${size}" height="${size}" fill="currentColor"><path d="${APP_ICON_PATHS[name] || APP_ICON_PATHS.settings}"/></svg>`;
+}
 const DOCK = ['phone', 'messages', 'chrome', 'camera'];
 const appById = id => APPS.find(a => a.id === id);
 
 /* ---------------- Home / drawer rendering ---------------- */
 function iconHTML(app, badge = 0) {
   return `<div class="app-icon ripple-host" data-app="${app.id}">
-    <div class="icon-tile" style="background:${app.bg}">${app.icon}</div>
+    <div class="icon-tile" style="background:${app.bg}">${appGlyph(app.icon)}</div>
     ${badge ? `<span class="badge">${badge}</span>` : ''}
     <span class="icon-label">${app.name}</span>
   </div>`;
@@ -178,7 +201,7 @@ function openApp(id) {
     <div class="app-header">
       <button class="back-btn" data-close>‹</button>
       <h2>${app.name}</h2>
-      <span style="font-size:20px">${app.icon}</span>
+      <span class="app-header-icon">${appGlyph(app.icon, 22)}</span>
     </div>
     <div class="app-body" id="body-${id}"></div>`;
   $('#appLayer').appendChild(win);
@@ -228,7 +251,7 @@ function updateRecents() {
   list.innerHTML = [...state.openApps].reverse().map(id => {
     const a = appById(id);
     return `<div class="recent-card" data-app="${id}">
-      <div class="rc-icon" style="background:${a.bg}">${a.icon}</div>
+      <div class="rc-icon" style="background:${a.bg}">${appGlyph(a.icon, 24)}</div>
       <div><div class="rc-name">${a.name}</div><div class="rc-sub">Tap to resume</div></div>
     </div>`;
   }).join('');
@@ -240,20 +263,28 @@ function openRecents() { updateRecents(); $('#recents').classList.add('open'); }
 function closeRecents() { $('#recents').classList.remove('open'); }
 
 /* ---------------- Notification shade + QS ---------------- */
+const SYSTEM_ICON_PATHS = {
+  wifi: 'M1 9l2 2a13 13 0 0118 0l2-2C16.6 1.6 7.4 1.6 1 9zm4 4l2 2a7 7 0 0110 0l2-2a10 10 0 00-14 0zm5 5l2 2 2-2a3 3 0 00-4 0z',
+  bluetooth: 'M17.7 7.7L12 2h-1v7.6L6.4 5 5 6.4l5.3 5.3L5 17l1.4 1.4 4.6-4.6V22h1l5.7-5.7-5-5 5-3.6zM13 5.8l1.9 1.9L13 9V5.8zm1.9 10.3L13 18v-3.8l1.9 1.9z',
+  flash: 'M7 2v11h3v9l7-12h-4l3-8z', airplane: 'M21 16v-2l-8-5V3.5a1.5 1.5 0 00-3 0V9l-8 5v2l8-2.5V21l-2 1.5V24l3.5-1 3.5 1v-1.5L13 21v-7.5z',
+  dnd: 'M12 2a10 10 0 100 20 10 10 0 000-20zm5 11H7v-2h10z', rotate: 'M17.65 6.35A8 8 0 104 12H1l4 4 4-4H6a6 6 0 111.76-4.24L6 9h7V2l-2.35 2.35a8 8 0 017 2z',
+  dark: 'M12 2a9 9 0 100 18 9 9 0 000-18zm0 16V4a7 7 0 010 14z', battery: 'M16 4h-1V2H9v2H8a2 2 0 00-2 2v14a2 2 0 002 2h8a2 2 0 002-2V6a2 2 0 00-2-2zm0 14H8V8h8z',
+};
+function systemGlyph(name) { return `<svg aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="${SYSTEM_ICON_PATHS[name] || SYSTEM_ICON_PATHS.wifi}"/></svg>`; }
 const QS_TILES = [
-  { id: 'wifi',     icon: '📶', label: 'Wi-Fi',     sub: () => state.wifi ? 'HomeNet' : 'Off', on: () => state.wifi, toggle: () => { state.wifi = !state.wifi; toast(state.wifi ? 'Wi-Fi on' : 'Wi-Fi off'); } },
-  { id: 'bt',       icon: '🔵', label: 'Bluetooth', sub: () => state.bluetooth ? 'On' : 'Off', on: () => state.bluetooth, toggle: () => { state.bluetooth = !state.bluetooth; toast(state.bluetooth ? 'Bluetooth on' : 'Bluetooth off'); } },
-  { id: 'flash',    icon: '🔦', label: 'Flashlight',sub: () => state.flashlight ? 'On' : 'Off', on: () => state.flashlight, toggle: () => toggleFlashlight() },
-  { id: 'airplane', icon: '✈️', label: 'Airplane',  sub: () => state.airplane ? 'On' : 'Off', on: () => state.airplane, toggle: () => { state.airplane = !state.airplane; toast(state.airplane ? 'Airplane mode on' : 'Airplane mode off'); } },
-  { id: 'dnd',      icon: '🌙', label: 'DND',       sub: () => state.dnd ? 'On' : 'Off', on: () => state.dnd, toggle: () => { state.dnd = !state.dnd; toast(state.dnd ? 'Do Not Disturb on' : 'DND off'); } },
-  { id: 'rotate',   icon: '🔄', label: 'Auto-rotate',sub: () => state.rotation ? 'On' : 'Off', on: () => state.rotation, toggle: () => { state.rotation = !state.rotation; toast('Auto-rotate ' + (state.rotation ? 'on' : 'off')); } },
-  { id: 'dark',     icon: '🌑', label: 'Dark theme',sub: () => state.darkMode ? 'On' : 'Off', on: () => state.darkMode, toggle: () => setDarkMode(!state.darkMode) },
-  { id: 'battery',  icon: '🔋', label: 'Battery',   sub: () => state.battery + '%', on: () => false, toggle: () => toast(`Battery: ${state.battery}% · 5050 mAh`) },
+  { id: 'wifi', icon: 'wifi', label: 'Wi-Fi', sub: () => state.wifi ? 'HomeNet' : 'Off', on: () => state.wifi, toggle: () => { state.wifi = !state.wifi; toast(state.wifi ? 'Wi-Fi on' : 'Wi-Fi off'); } },
+  { id: 'bt', icon: 'bluetooth', label: 'Bluetooth', sub: () => state.bluetooth ? 'On' : 'Off', on: () => state.bluetooth, toggle: () => { state.bluetooth = !state.bluetooth; toast(state.bluetooth ? 'Bluetooth on' : 'Bluetooth off'); } },
+  { id: 'flash', icon: 'flash', label: 'Flashlight', sub: () => state.flashlight ? 'On' : 'Off', on: () => state.flashlight, toggle: () => toggleFlashlight() },
+  { id: 'airplane', icon: 'airplane', label: 'Airplane', sub: () => state.airplane ? 'On' : 'Off', on: () => state.airplane, toggle: () => { state.airplane = !state.airplane; toast(state.airplane ? 'Airplane mode on' : 'Airplane mode off'); } },
+  { id: 'dnd', icon: 'dnd', label: 'DND', sub: () => state.dnd ? 'On' : 'Off', on: () => state.dnd, toggle: () => { state.dnd = !state.dnd; toast(state.dnd ? 'Do Not Disturb on' : 'DND off'); } },
+  { id: 'rotate', icon: 'rotate', label: 'Auto-rotate', sub: () => state.rotation ? 'On' : 'Off', on: () => state.rotation, toggle: () => { state.rotation = !state.rotation; toast('Auto-rotate ' + (state.rotation ? 'on' : 'off')); } },
+  { id: 'dark', icon: 'dark', label: 'Dark theme', sub: () => state.darkMode ? 'On' : 'Off', on: () => state.darkMode, toggle: () => setDarkMode(!state.darkMode) },
+  { id: 'battery', icon: 'battery', label: 'Battery', sub: () => state.battery + '%', on: () => false, toggle: () => toast(`Battery: ${state.battery}% · 5050 mAh`) },
 ];
 function renderQS() {
   $('#qsGrid').innerHTML = QS_TILES.map(t =>
     `<div class="qs-tile ripple-host ${t.on() ? 'on' : ''}" data-qs="${t.id}">
-      <span class="qs-icon">${t.icon}</span>
+      <span class="qs-icon">${systemGlyph(t.icon)}</span>
       <div class="qs-label">${t.label}</div>
       <div class="qs-sub">${t.sub()}</div>
     </div>`).join('');
@@ -283,7 +314,8 @@ function toggleFlashlight() {
   toast(state.flashlight ? '🔦 Flashlight on' : 'Flashlight off');
 }
 function pushNotification(icon, bg, title, text) {
-  const n = { icon, bg, title, text, time: fmtTime() };
+  const key = title.toLowerCase().includes('message') ? 'messages' : title.toLowerCase().includes('gmail') ? 'mail' : title.toLowerCase().includes('calendar') ? 'calendar' : title.toLowerCase().includes('weather') ? 'weather' : 'settings';
+  const n = { icon: appGlyph(key, 20), bg, title, text, time: fmtTime() };
   state.notifications.unshift(n);
   renderNotifications();
   if (!state.locked && !state.dnd) toast(`${title}: ${text}`, 3000);
@@ -364,18 +396,24 @@ function tickBattery() {
   if (Math.random() < 0.12 && state.battery > 5) state.battery--;
   $('#sbBattFill').style.width = state.battery + '%';
   $('#sbBattPct').textContent = state.battery;
-  $('#statBattery').textContent = `${Math.round(state.battery * 50.5)} mAh (${state.battery}%)`;
+  const capacity = DEVICE_UI[state.model]?.battery || 5050;
+  $('#statBattery').textContent = `${Math.round(capacity * state.battery / 100)} mAh (${state.battery}%)`;
   if (state.battery <= 15) $('#sbBattFill').style.background = '#ff5252';
   else $('#sbBattFill').style.background = '#fff';
 }
 
 /* ---------------- Volume HUD ---------------- */
 let volTimer;
+function volumeGlyph(level) {
+  const waves = level === 0 ? '' : level < 40 ? '<path d="M16 9a5 5 0 010 6" fill="none" stroke="currentColor" stroke-width="2"/>' : '<path d="M16 9a5 5 0 010 6m3-9a9 9 0 010 12" fill="none" stroke="currentColor" stroke-width="2"/>';
+  const mute = level === 0 ? '<path d="m16 9 5 6m0-6-5 6" fill="none" stroke="currentColor" stroke-width="2"/>' : '';
+  return `<svg class="ui-icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z"/>${waves}${mute}</svg>`;
+}
 function showVolume(delta) {
   state.volume = clamp(state.volume + delta, 0, 100);
   $('#vhFill').style.width = state.volume + '%';
   $('#vhPct').textContent = state.volume + '%';
-  $('#vhIcon').textContent = state.volume === 0 ? '🔇' : state.volume < 40 ? '🔉' : '🔊';
+  $('#vhIcon').innerHTML = volumeGlyph(state.volume);
   $('#volumeHud').classList.add('show');
   clearTimeout(volTimer);
   volTimer = setTimeout(() => $('#volumeHud').classList.remove('show'), 1600);
@@ -408,7 +446,7 @@ function screenshot() {
   ctx.font = '16px Roboto, sans-serif';
   ctx.fillText(fmtFullDate(), 206, 230);
   ctx.font = '13px Roboto, sans-serif'; ctx.fillStyle = 'rgba(255,255,255,.7)';
-  ctx.fillText('Pixel 8 Pro · Android Simulator', 206, 880);
+  ctx.fillText(`${DEVICE_UI[state.model]?.name || 'Android device'} · Android Simulator`, 206, 880);
   $('#shotModal').classList.add('open');
   toast('📸 Screenshot saved to Photos');
   state.photos.unshift({ emoji: '🖼️', grad: w.css, time: fmtTime() });
@@ -503,6 +541,38 @@ function fitPhone() {
   document.documentElement.style.setProperty('--scale', Math.max(0.3, s));
 }
 
+const DEVICE_UI = {
+  pixel: { name: 'Pixel 8 Pro', os: 'Android 15 · Pixel UI', chipset: 'Google Tensor G3', display: '6.7-inch LTPO OLED · 120Hz', battery: 5050, ram: '12 GB', frame: 'linear-gradient(145deg,#3a3d47,#1a1b21 40%,#2c2e37 70%,#14151a)', radius: '54px' },
+  galaxy: { name: 'Galaxy S24 Ultra', os: 'Android · One UI', chipset: 'Snapdragon 8 Gen 3 for Galaxy', display: '6.8-inch Dynamic AMOLED 2X · 120Hz', battery: 5000, ram: '12 GB', frame: 'linear-gradient(145deg,#73777d,#292b30 45%,#111216)', radius: '36px' },
+  s26ultra: { name: 'Galaxy S26 Ultra', os: 'Android · One UI', chipset: 'Flagship mobile SoC (simulated)', display: '6.9-inch Dynamic AMOLED · 120Hz', battery: 5000, ram: '12 GB', frame: 'linear-gradient(145deg,#7d8791,#282b31 45%,#101216)', radius: '38px' },
+  nothing: { name: 'Nothing Phone (2)', os: 'Nothing OS · Android', chipset: 'Snapdragon 8+ Gen 1', display: '6.7-inch LTPO OLED · 120Hz', battery: 4700, ram: '12 GB', frame: 'linear-gradient(145deg,#f0f1f2,#aeb2b7 48%,#dedfe1)', radius: '30px' },
+};
+function applyDeviceModel(model, notify = true) {
+  const cfg = DEVICE_UI[model];
+  if (!cfg) return;
+  state.model = model;
+  window.__androidModel = model;
+  document.body.dataset.device = model;
+  $('#deviceTitle').textContent = cfg.name;
+  $('#deviceSubtitle').textContent = cfg.os;
+  $('#statDisplay').textContent = cfg.display;
+  $('#statChip').textContent = cfg.chipset;
+  $('#statRam').textContent = cfg.ram;
+  $('#statAndroid').textContent = cfg.os;
+  $('#bootText').textContent = model === 'pixel' ? 'Google' : model === 'nothing' ? 'NOTHING' : 'SAMSUNG';
+  document.title = `${cfg.name} — Android Simulator`;
+  const phone = $('#phone');
+  phone.style.borderRadius = cfg.radius;
+  phone.style.background = cfg.frame;
+  $$('.pill-btn[data-model]').forEach(b => b.classList.toggle('active', b.dataset.model === model));
+  if (state.currentApp === 'camera') APP_RENDERERS.camera($('#body-camera'));
+  if (state.currentApp === 'settings') APP_RENDERERS.settings($('#body-settings'));
+  if (notify) {
+    window.dispatchEvent(new CustomEvent('android-model-change', { detail: model }));
+    toast(`${cfg.name} selected`);
+  }
+}
+
 /* ---------------- Gestures ---------------- */
 function initGestures() {
   const screen = $('#screen');
@@ -595,25 +665,7 @@ function initGestures() {
     $('#phone').classList.toggle('landscape');
     toast($('#phone').classList.contains('landscape') ? 'Landscape' : 'Portrait');
   });
-  $$('.pill-btn[data-model]').forEach(b => b.addEventListener('click', () => {
-    $$('.pill-btn[data-model]').forEach(x => x.classList.remove('active'));
-    b.classList.add('active');
-    state.model = b.dataset.model;
-    const phone = $('#phone');
-    if (state.model === 'galaxy') {
-      phone.style.borderRadius = '36px';
-      phone.style.background = 'linear-gradient(145deg,#2a2d36,#101116 50%,#1e2028)';
-      toast('Galaxy S24 Ultra');
-    } else if (state.model === 'nothing') {
-      phone.style.borderRadius = '30px';
-      phone.style.background = 'linear-gradient(145deg,#e8e8ec,#b8b8c0 50%,#d5d5dc)';
-      toast('Nothing Phone (2)');
-    } else {
-      phone.style.borderRadius = '54px';
-      phone.style.background = 'linear-gradient(145deg,#3a3d47,#1a1b21 40%,#2c2e37 70%,#14151a)';
-      toast('Pixel 8 Pro');
-    }
-  }));
+  $$('.pill-btn[data-model]').forEach(b => b.addEventListener('click', () => applyDeviceModel(b.dataset.model)));
 
   // lock shortcuts
   $('#lockFlash').addEventListener('click', e => { e.stopPropagation(); toggleFlashlight(); });
@@ -802,33 +854,37 @@ APP_RENDERERS.messages = (body) => {
 
 /* ---------- Camera ---------- */
 APP_RENDERERS.camera = (body) => {
+  const modeSets = {
+    pixel: ['Night Sight', 'Portrait', 'Photo', 'Video', 'Panorama'],
+    galaxy: ['Portrait', 'Pro', 'Photo', 'Video', 'More'],
+    s26ultra: ['Portrait', 'Pro', '200MP', 'Video', 'More'],
+    nothing: ['Portrait', 'Photo', 'Video', 'Time-lapse'],
+  };
+  const modes = modeSets[state.model] || modeSets.pixel;
+  const sceneMarkup = `<svg viewBox="0 0 420 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="camSky" x2="0" y2="1"><stop stop-color="#739dc4"/><stop offset="1" stop-color="#f5c58d"/></linearGradient></defs><rect width="420" height="640" fill="url(#camSky)"/><circle cx="310" cy="150" r="55" fill="#ffe2a5" opacity=".9"/><path d="M0 390 105 235l96 140 82-112 137 151v226H0z" fill="#536f70"/><path d="m0 455 125-116 98 120 94-82 103 92v171H0z" fill="#283d41"/><path d="M0 510q115-45 210 0t210 0v130H0z" fill="#426875"/></svg>`;
   body.innerHTML = `
-    <div class="camera-view">
+    <div class="camera-view device-camera-${state.model}">
       <div class="camera-preview" id="camPreview">
-        <div class="camera-scene" id="camScene">🏞️</div>
+        <div class="camera-scene" id="camScene" data-scene="0">${sceneMarkup}</div>
         <div class="camera-grid-lines"></div>
-        <div style="position:absolute;top:52px;left:16px;display:flex;gap:8px">
-          <button class="cam-flip" id="camFlashBtn" style="width:38px;height:38px;font-size:16px">⚡</button>
-          <button class="cam-flip" id="camTimerBtn" style="width:38px;height:38px;font-size:16px">⏱️</button>
+        <div class="camera-top-controls">
+          <button class="cam-flip" id="camFlashBtn" aria-label="Toggle flash">${systemGlyph('flash')}</button>
+          <button class="cam-flip" id="camTimerBtn" aria-label="Set timer">${appGlyph('clock', 20)}</button>
         </div>
       </div>
       <div class="camera-controls">
-        <div class="camera-modes" id="camModes">
-          <span data-m="Portrait">Portrait</span><span data-m="Night">Night</span>
-          <span class="active" data-m="Photo">Photo</span><span data-m="Video">Video</span><span data-m="Pano">Pano</span>
-        </div>
+        <div class="camera-modes" id="camModes">${modes.map((m, i) => `<span data-m="${m}" class="${m === (state.model === 's26ultra' ? '200MP' : 'Photo') ? 'active' : ''}">${m}</span>`).join('')}</div>
         <div class="camera-shutter-row">
           <div class="cam-thumb" id="camThumb"></div>
-          <button class="shutter" id="shutterBtn"></button>
-          <button class="cam-flip" id="flipBtn">🔄</button>
+          <button class="shutter" id="shutterBtn" aria-label="Take photo"></button>
+          <button class="cam-flip" id="flipBtn" aria-label="Switch camera">${systemGlyph('rotate')}</button>
         </div>
       </div>
     </div>`;
-  const scenes = ['🏞️', '🌆', '🏙️', '🌊', '🏔️'];
   let si = 0, flash = false;
   $('#flipBtn', body).addEventListener('click', () => {
-    si = (si + 1) % scenes.length;
-    $('#camScene', body).textContent = scenes[si];
+    si = (si + 1) % 4;
+    $('#camScene', body).dataset.scene = si;
     toast('Camera flipped');
   });
   $('#camFlashBtn', body).addEventListener('click', e => {
@@ -852,9 +908,9 @@ APP_RENDERERS.camera = (body) => {
       'linear-gradient(160deg,#000428,#00c9a7)',
     ];
     const g = grads[Math.floor(Math.random() * grads.length)];
-    state.photos.unshift({ emoji: scenes[si], grad: g, time: fmtTime() });
+    state.photos.unshift({ emoji: '', grad: g, time: fmtTime() });
     $('#camThumb', body).style.background = g;
-    toast('📸 Saved to Photos');
+    toast('Saved to Photos');
     if (navigator.vibrate) navigator.vibrate(30);
   });
 };
@@ -1044,16 +1100,17 @@ APP_RENDERERS.calc = (body) => {
 APP_RENDERERS.settings = (body) => {
   body.innerHTML = `
     <div class="setting-group">Device</div>
-    <div class="setting-row" data-go="wallpaper"><div class="s-icon" style="background:#7c8cf8">🖼️</div><div class="row-main"><div class="row-title">Wallpaper & style</div><div class="row-sub">Material You colors</div></div><span class="chev">›</span></div>
-    <div class="setting-row"><div class="s-icon" style="background:#42a5f5">📶</div><div class="row-main"><div class="row-title">Network & internet</div><div class="row-sub">${state.wifi ? 'Wi-Fi · HomeNet' : 'Wi-Fi off'}</div></div><span class="chev">›</span></div>
-    <div class="setting-row"><div class="s-icon" style="background:#66bb6a">🔋</div><div class="row-main"><div class="row-title">Battery</div><div class="row-sub">${state.battery}% · Battery saver off</div></div><span class="chev">›</span></div>
-    <div class="setting-row"><div class="s-icon" style="background:#ab47bc">🔔</div><div class="row-main"><div class="row-title">Notifications</div><div class="row-sub">3 apps</div></div><span class="chev">›</span></div>
+    <div class="setting-group">${state.model === 'galaxy' || state.model === 's26ultra' ? 'Connections' : 'Device'}</div>
+    <div class="setting-row" data-go="wallpaper"><div class="s-icon" style="background:#7c8cf8">${appGlyph('photos', 21)}</div><div class="row-main"><div class="row-title">Wallpaper & style</div><div class="row-sub">${state.model === 'nothing' ? 'Glyphs & personalization' : state.model === 'pixel' ? 'Material You colors' : 'Wallpapers and themes'}</div></div><span class="chev">›</span></div>
+    <div class="setting-row"><div class="s-icon" style="background:#42a5f5">${systemGlyph('wifi')}</div><div class="row-main"><div class="row-title">Network & internet</div><div class="row-sub">${state.wifi ? 'Wi-Fi · HomeNet' : 'Wi-Fi off'}</div></div><span class="chev">›</span></div>
+    <div class="setting-row"><div class="s-icon" style="background:#66bb6a">${systemGlyph('battery')}</div><div class="row-main"><div class="row-title">Battery</div><div class="row-sub">${state.battery}% · Battery saver off</div></div><span class="chev">›</span></div>
+    <div class="setting-row"><div class="s-icon" style="background:#ab47bc">${systemGlyph('dnd')}</div><div class="row-main"><div class="row-title">Notifications</div><div class="row-sub">3 apps</div></div><span class="chev">›</span></div>
     <div class="setting-group">Preferences</div>
-    <div class="setting-row"><div class="s-icon" style="background:#ffa726">🌑</div><div class="row-main"><div class="row-title">Dark theme</div></div><div class="toggle ${state.darkMode ? 'on' : ''}" id="setDark"></div></div>
-    <div class="setting-row"><div class="s-icon" style="background:#26a69a">🔦</div><div class="row-main"><div class="row-title">Flashlight</div></div><div class="toggle ${state.flashlight ? 'on' : ''}" id="setFlash"></div></div>
-    <div class="setting-row"><div class="s-icon" style="background:#ef5350">🌙</div><div class="row-main"><div class="row-title">Do Not Disturb</div></div><div class="toggle ${state.dnd ? 'on' : ''}" id="setDnd"></div></div>
+    <div class="setting-row"><div class="s-icon" style="background:#ffa726">${systemGlyph('dark')}</div><div class="row-main"><div class="row-title">Dark theme</div></div><div class="toggle ${state.darkMode ? 'on' : ''}" id="setDark"></div></div>
+    <div class="setting-row"><div class="s-icon" style="background:#26a69a">${systemGlyph('flash')}</div><div class="row-main"><div class="row-title">Flashlight</div></div><div class="toggle ${state.flashlight ? 'on' : ''}" id="setFlash"></div></div>
+    <div class="setting-row"><div class="s-icon" style="background:#ef5350">${systemGlyph('dnd')}</div><div class="row-main"><div class="row-title">Do Not Disturb</div></div><div class="toggle ${state.dnd ? 'on' : ''}" id="setDnd"></div></div>
     <div class="setting-group">System</div>
-    <div class="setting-row" data-go="about"><div class="s-icon" style="background:#78909c">ℹ️</div><div class="row-main"><div class="row-title">About phone</div><div class="row-sub">Pixel 8 Pro</div></div><span class="chev">›</span></div>
+    <div class="setting-row" data-go="about"><div class="s-icon" style="background:#78909c">${appGlyph('settings', 21)}</div><div class="row-main"><div class="row-title">About phone</div><div class="row-sub">${DEVICE_UI[state.model].name}</div></div><span class="chev">›</span></div>
     <div id="setDetail" style="display:none"></div>`;
   $('#setDark', body).addEventListener('click', e => { setDarkMode(!state.darkMode); e.target.classList.toggle('on', state.darkMode); });
   $('#setFlash', body).addEventListener('click', e => { toggleFlashlight(); e.target.classList.toggle('on', state.flashlight); });
@@ -1076,13 +1133,13 @@ APP_RENDERERS.settings = (body) => {
     } else {
       detail.innerHTML = `<div class="setting-group">About</div>
         <div style="padding:16px 20px;line-height:2;font-size:14px">
-          <div>Device: <b>Pixel 8 Pro</b></div>
-          <div>Android version: <b>15</b></div>
-          <div>Build: <b>AP3A.241105.008</b></div>
-          <div>Chip: <b>Google Tensor G3</b></div>
-          <div>Display: <b>6.7" LTPO OLED · 120Hz</b></div>
-          <div>RAM: <b>12 GB</b> · Storage: <b>256 GB</b></div>
-          <div>Battery: <b>5050 mAh</b></div>
+          <div>Device: <b>${DEVICE_UI[state.model].name}</b></div>
+          <div>Software: <b>${DEVICE_UI[state.model].os}</b></div>
+          <div>Build: <b>${state.model === 'pixel' ? 'AP3A.241105.008' : state.model === 'nothing' ? 'Nothing OS simulation' : 'One UI simulation'}</b></div>
+          <div>Chip: <b>${DEVICE_UI[state.model].chipset}</b></div>
+          <div>Display: <b>${DEVICE_UI[state.model].display}</b></div>
+          <div>RAM: <b>${DEVICE_UI[state.model].ram}</b> · Storage: <b>256 GB</b></div>
+          <div>Battery: <b>${DEVICE_UI[state.model].battery} mAh</b></div>
           <div>Simulator: <b>The Android Simulation</b></div>
         </div>`;
     }
@@ -1407,6 +1464,8 @@ APP_RENDERERS.calendar = (body) => {
    ============================================================ */
 function init() {
   applyWallpaper('aurora');
+  applyDeviceModel(state.model, false);
+  window.addEventListener('android-model-change', e => applyDeviceModel(e.detail, false));
   renderHome();
   renderDrawer();
   renderQS();
