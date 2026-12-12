@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pixel 8 Pro — Android Simulator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Google+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Ambient background -->
+  <div class="ambient-bg" id="ambientBg"></div>
+  <div class="bg-glow"></div>
+
+  <!-- Desktop side panel -->
+  <aside class="side-panel">
+    <div class="brand">
+      <div class="brand-logo">
+        <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#fff" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.5 11.5 0 0 0-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+      </div>
+      <div>
+        <h1>Pixel 8 Pro</h1>
+        <p>Android 15 Simulator</p>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <h3>Device</h3>
+      <div class="btn-row">
+        <button class="pill-btn active" data-model="pixel">Pixel 8 Pro</button>
+        <button class="pill-btn" data-model="galaxy">Galaxy S24</button>
+        <button class="pill-btn" data-model="nothing">Nothing Phone</button>
+      </div>
+      <div class="btn-row">
+        <button class="pill-btn" id="powerBtn">⏻ Power</button>
+        <button class="pill-btn" id="screenshotBtn">📸 Screenshot</button>
+        <button class="pill-btn" id="rotateBtn">🔄 Rotate</button>
+        <button class="pill-btn" id="fsBtn">⛶ Fullscreen</button>
+      </div>
+      <div class="btn-row">
+        <button class="pill-btn" id="open3dBtn" style="background:linear-gradient(135deg,#7c8cf8,#b388ff);border:none;color:#fff;font-weight:500">🧊 View 3D Model</button>
+      </div>
+    </div>
+
+    <div class="panel-section">
+      <h3>Try this</h3>
+      <ul class="tips">
+        <li><b>Swipe up</b> from bottom to go Home</li>
+        <li><b>Swipe down</b> from top for notifications</li>
+        <li><b>Drag</b> the shade / app drawer</li>
+        <li>Click <b>side buttons</b> on the phone</li>
+        <li>Open <b>Settings → Wallpaper</b> to change colors</li>
+        <li>Press <b>Power</b> to sleep / wake</li>
+      </ul>
+    </div>
+
+    <div class="panel-section">
+      <h3>Keyboard shortcuts (PC)</h3>
+      <ul class="tips">
+        <li><b>Esc</b> — Back · <b>Home</b> — Go home</li>
+        <li><b>V</b> — 3D view · <b>S</b> — Screenshot</li>
+        <li><b>P</b> — Power · <b>F</b> — Fullscreen</li>
+        <li><b>Right-click</b> on phone — Back</li>
+        <li>Type with your <b>real keyboard</b> in chats</li>
+      </ul>
+    </div>
+
+    <div class="panel-section stats">
+      <h3>Device info</h3>
+      <div class="stat-row"><span>Display</span><b>6.7" LTPO OLED 120Hz</b></div>
+      <div class="stat-row"><span>Chip</span><b>Google Tensor G3</b></div>
+      <div class="stat-row"><span>RAM</span><b>12 GB</b></div>
+      <div class="stat-row"><span>Battery</span><b id="statBattery">5050 mAh</b></div>
+      <div class="stat-row"><span>Android</span><b>15 (AP3A)</b></div>
+    </div>
+
+    <p class="hint">Tip: drag the phone to tilt it — it has 3D physics.</p>
+  </aside>
+
+  <!-- Phone stage -->
+  <main class="stage" id="stage">
+    <div class="phone-wrap" id="phoneWrap">
+      <div class="phone" id="phone">
+        <!-- Hardware -->
+        <div class="hw-btn hw-power" id="hwPower" title="Power"></div>
+        <div class="hw-btn hw-vol-up" id="hwVolUp" title="Volume up"></div>
+        <div class="hw-btn hw-vol-down" id="hwVolDown" title="Volume down"></div>
+        <div class="hw-usbc"></div>
+        <div class="hw-speaker"></div>
+        <div class="hw-camera-ring"></div>
+
+        <!-- Screen -->
+        <div class="screen" id="screen">
+          <!-- Wallpaper layer -->
+          <div class="wallpaper" id="wallpaper"></div>
+          <div class="wallpaper-tint" id="wallpaperTint"></div>
+
+          <!-- Home screen -->
+          <div class="home-screen" id="homeScreen">
+            <div class="home-scroll" id="homeScroll">
+              <!-- Clock widget -->
+              <div class="widget clock-widget" id="clockWidget">
+                <div class="cw-time" id="cwTime">9:41</div>
+                <div class="cw-date" id="cwDate">Tue, Dec 12</div>
+                <div class="cw-weather">☀️ 72° Sunny in Athens</div>
+              </div>
+              <!-- Apps grid injected by JS -->
+              <div class="app-grid" id="appGrid"></div>
+              <div class="page-dots"><span class="dot active"></span><span class="dot"></span><span class="dot"></span></div>
+            </div>
+            <!-- Google search bar -->
+            <div class="search-bar" id="searchBar">
+              <span class="search-icon">🔍</span>
+              <span class="search-text">Search</span>
+              <span class="search-mic">🎤</span>
+              <span class="search-lens">📷</span>
+            </div>
+            <!-- Dock -->
+            <div class="dock" id="dock"></div>
+          </div>
+
+          <!-- App drawer -->
+          <div class="app-drawer" id="appDrawer">
+            <div class="drawer-handle"></div>
+            <div class="drawer-search">
+              <span>🔍</span><input id="drawerSearchInput" placeholder="Search apps">
+            </div>
+            <div class="drawer-grid" id="drawerGrid"></div>
+          </div>
+
+          <!-- App windows container -->
+          <div class="app-layer" id="appLayer"></div>
+
+          <!-- Notification shade + QS -->
+          <div class="shade" id="shade">
+            <div class="shade-bg"></div>
+            <div class="shade-content">
+              <div class="shade-status">
+                <span id="shadeTime">9:41</span>
+                <span id="shadeDate">Tue, Dec 12</span>
+              </div>
+              <div class="qs-grid" id="qsGrid"></div>
+              <div class="brightness-row">
+                <span>☀️</span>
+                <input type="range" id="brightnessSlider" min="20" max="100" value="85">
+                <span>🔆</span>
+              </div>
+              <div class="notif-list" id="notifList"></div>
+              <div class="shade-footer">
+                <button class="shade-settings-btn" id="shadeSettingsBtn">⚙️ Settings</button>
+                <button class="shade-power-btn" id="shadePowerBtn">⏻ Power</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Lock screen -->
+          <div class="lock-screen" id="lockScreen">
+            <div class="lock-clock">
+              <div class="lock-date" id="lockDate">Tue, Dec 12</div>
+              <div class="lock-time" id="lockTime">9:41</div>
+              <div class="lock-weather">☀️ 72° · Athens</div>
+            </div>
+            <div class="lock-notifs" id="lockNotifs"></div>
+            <div class="lock-bottom">
+              <div class="lock-shortcuts">
+                <button class="lock-shortcut" id="lockFlash">🔦</button>
+                <button class="lock-shortcut" id="lockCamera">📷</button>
+              </div>
+              <div class="lock-hint" id="lockHint">Swipe up to unlock</div>
+              <div class="lock-fingerprint" id="lockFingerprint">
+                <svg viewBox="0 0 24 24" width="36" height="36"><path fill="none" stroke="#fff" stroke-width="1.2" d="M12 11a3 3 0 0 1 3 3c0 2.5-.5 4.5-1 6M9 14c0 2.8-.3 5-1 7M6.5 10.5A6 6 0 0 1 12 5a6 6 0 0 1 5.5 5.5M4 12a8 8 0 0 1 16 0c0 1.5-.1 3-.4 4.5M12 8a4 4 0 0 1 4 4"/></svg>
+              </div>
+            </div>
+          </div>
+
+          <!-- Boot screen -->
+          <div class="boot-screen" id="bootScreen">
+            <div class="boot-logo">
+              <svg viewBox="0 0 24 24" width="72" height="72"><path fill="#fff" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.5 11.5 0 0 0-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+            </div>
+            <div class="boot-text">Google</div>
+            <div class="boot-bar"><div class="boot-bar-fill" id="bootBarFill"></div></div>
+            <div class="boot-powered">Powered by Android</div>
+          </div>
+
+          <!-- Status bar -->
+          <div class="status-bar" id="statusBar">
+            <div class="sb-left">
+              <span class="sb-time" id="sbTime">9:41</span>
+            </div>
+            <div class="sb-center">
+              <div class="punch-hole"></div>
+            </div>
+            <div class="sb-right">
+              <span class="sb-icons" id="sbIcons">
+                <svg class="sb-svg" viewBox="0 0 18 12" width="17" height="11"><rect x="0" y="7" width="3" height="5" rx="1" fill="#fff"/><rect x="5" y="5" width="3" height="7" rx="1" fill="#fff"/><rect x="10" y="2.5" width="3" height="9.5" rx="1" fill="#fff"/><rect x="15" y="0" width="3" height="12" rx="1" fill="rgba(255,255,255,.35)"/></svg>
+                <svg class="sb-svg" viewBox="0 0 16 12" width="16" height="12"><path d="M8 10.6 5.4 8a3.7 3.7 0 0 1 5.2 0L8 10.6z" fill="#fff"/><path d="M3.2 5.8a7 7 0 0 1 9.6 0l-1.5 1.6a4.9 4.9 0 0 0-6.6 0L3.2 5.8z" fill="#fff"/><path d="M1 3.4a10.4 10.4 0 0 1 14 0l-1.5 1.6a8.3 8.3 0 0 0-11 0L1 3.4z" fill="#fff"/></svg>
+                <span class="sb-battery"><span class="sb-batt-fill" id="sbBattFill"></span><span class="sb-batt-pct" id="sbBattPct">85</span></span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Navigation bar -->
+          <div class="nav-bar" id="navBar">
+            <button class="nav-btn" id="navBack">◁</button>
+            <button class="nav-btn nav-home" id="navHome"><span class="nav-home-pill"></span></button>
+            <button class="nav-btn" id="navRecents">▢</button>
+          </div>
+
+          <!-- Volume HUD -->
+          <div class="volume-hud" id="volumeHud">
+            <span class="vh-icon" id="vhIcon">🔊</span>
+            <div class="vh-bar"><div class="vh-fill" id="vhFill"></div></div>
+            <span class="vh-pct" id="vhPct">70%</span>
+          </div>
+
+          <!-- Toast -->
+          <div class="toast" id="toast"></div>
+
+          <!-- Screenshot flash -->
+          <div class="flash" id="flash"></div>
+
+          <!-- Power menu -->
+          <div class="power-menu" id="powerMenu">
+            <div class="pm-card">
+              <button class="pm-item" id="pmPowerOff">⏻ Power off</button>
+              <button class="pm-item" id="pmRestart">🔄 Restart</button>
+              <button class="pm-item" id="pmEmergency">🚨 Emergency</button>
+              <button class="pm-item pm-cancel" id="pmCancel">Cancel</button>
+            </div>
+          </div>
+
+          <!-- Recents -->
+          <div class="recents" id="recents">
+            <div class="recents-title">Recent apps</div>
+            <div class="recents-list" id="recentsList"></div>
+            <button class="recents-clear" id="recentsClear">Clear all</button>
+          </div>
+
+          <!-- Keyboard -->
+          <div class="keyboard" id="keyboard">
+            <div class="kb-row" data-row="1234567890"></div>
+            <div class="kb-row" data-row="qwertyuiop"></div>
+            <div class="kb-row" data-row="asdfghjkl"></div>
+            <div class="kb-row kb-bottom">
+              <button class="kb-key kb-wide" data-key="shift">⇧</button>
+              <div class="kb-row-inner" data-row="zxcvbnm"></div>
+              <button class="kb-key kb-wide" data-key="backspace">⌫</button>
+            </div>
+            <div class="kb-row kb-space-row">
+              <button class="kb-key kb-wide" data-key="space">space</button>
+              <button class="kb-key kb-wide" data-key="enter">↵</button>
+            </div>
+          </div>
+
+          <!-- Screen off overlay -->
+          <div class="screen-off" id="screenOff"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 3D model viewer -->
+  <div class="viewer3d" id="viewer3d">
+    <canvas id="viewerCanvas"></canvas>
+    <div class="v3-topbar">
+      <div class="v3-title">🧊 Pixel 8 Pro <span>· 3D Model</span></div>
+      <button class="pill-btn" id="close3dBtn">✕ Close</button>
+    </div>
+    <div class="v3-labels" id="v3Labels"></div>
+    <div class="v3-controls">
+      <div class="v3-group">
+        <span class="v3-cap">Color</span>
+        <div class="v3-swatches" id="v3Swatches">
+          <button data-c="obsidian" class="active" style="background:#232326" title="Obsidian"></button>
+          <button data-c="porcelain" style="background:#e8e2d5" title="Porcelain"></button>
+          <button data-c="bay" style="background:#a8c8e0" title="Bay"></button>
+          <button data-c="mint" style="background:#c8ecd4" title="Mint"></button>
+        </div>
+      </div>
+      <div class="v3-group">
+        <span class="v3-cap">Exploded view</span>
+        <input type="range" id="v3Explode" min="0" max="100" value="0">
+      </div>
+      <div class="v3-group v3-toggles">
+        <button class="pill-btn active" id="v3Rotate">⟳ Auto-rotate</button>
+        <button class="pill-btn active" id="v3LabelsBtn">🏷️ Labels</button>
+        <button class="pill-btn active" id="v3Live">📺 Live screen</button>
+        <button class="pill-btn" id="v3Reset">🎯 Reset view</button>
+      </div>
+    </div>
+    <p class="v3-hint">Drag to rotate · Scroll to zoom · Right-drag to pan</p>
+  </div>
+
+  <!-- Screenshot preview modal -->
+  <div class="shot-modal" id="shotModal">
+    <div class="shot-card">
+      <h3>📸 Screenshot saved</h3>
+      <canvas id="shotCanvas" width="412" height="915"></canvas>
+      <button class="pill-btn" id="shotClose">Done</button>
+    </div>
+  </div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+<script src="app.js"></script>
+<script type="module" src="viewer3d.js"></script>
+<script>
+  // If the 3D module (Three.js CDN) fails to load, explain why instead of failing silently.
+  setTimeout(function () {
+    if (!window.__v3ready) {
+      var b = document.getElementById('open3dBtn');
+      if (b) b.addEventListener('click', function () {
+        if (!window.__v3ready) alert('The 3D viewer needs an internet connection to load Three.js from CDN.\nCheck your connection and try again.');
+      });
+    }
+  }, 600);
+</script>
+</body>
+</html>
