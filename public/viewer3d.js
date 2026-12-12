@@ -14,10 +14,11 @@ const $ = s => document.querySelector(s);
 const W = 76.7 / 20, H = 162.6 / 20, D = 8.9 / 20, R = 0.42;
 
 const COLORS = {
-  obsidian:  { frame: 0x3a3a3e, back: 0x232326, gLogo: 'rgba(255,255,255,0.85)' },
-  porcelain: { frame: 0xd9d2c2, back: 0xe9e3d6, gLogo: 'rgba(60,55,45,0.55)' },
-  bay:       { frame: 0x8fb4d4, back: 0xb9d5ea, gLogo: 'rgba(30,50,70,0.5)' },
-  mint:      { frame: 0xa9d9ba, back: 0xc9eed6, gLogo: 'rgba(30,60,40,0.5)' },
+  // Subtle, tone-on-tone Pixel back marks: each G stays in the phone's color family.
+  obsidian:  { frame: 0x3a3a3e, back: 0x232326, gLogo: 0x505057 },
+  porcelain: { frame: 0xd9d2c2, back: 0xe9e3d6, gLogo: 0xc8c1b3 },
+  bay:       { frame: 0x8fb4d4, back: 0xb9d5ea, gLogo: 0x91b6d3 },
+  mint:      { frame: 0xa9d9ba, back: 0xc9eed6, gLogo: 0x9bcbb0 },
 };
 
 const V = {
@@ -28,14 +29,27 @@ const V = {
 };
 
 /* ---------- canvas texture helpers ---------- */
-function makeGLogoTexture(color) {
+function makeGLogoTexture(color, mirroredForBack = false) {
   const c = document.createElement('canvas'); c.width = c.height = 256;
   const x = c.getContext('2d');
-  x.clearRect(0, 0, 256, 256);
-  x.fillStyle = color;
-  x.font = '500 190px Roboto, Arial, sans-serif';
-  x.textAlign = 'center'; x.textBaseline = 'middle';
-  x.fillText('G', 128, 138);
+  // A vector-drawn Google G mark, not a font glyph. The ring, open right side,
+  // and crossbar reproduce the brand silhouette while remaining monochrome.
+  if (mirroredForBack) { x.translate(256, 0); x.scale(-1, 1); }
+  x.fillStyle = `#${color.toString(16).padStart(6, '0')}`;
+  x.beginPath();
+  x.arc(128, 128, 110, 0, Math.PI * 2);
+  x.arc(128, 128, 68, 0, Math.PI * 2, true);
+  x.fill('evenodd');
+  // Open the ring at the right, then bridge it with Google's signature bar.
+  x.globalCompositeOperation = 'destination-out';
+  x.beginPath();
+  x.moveTo(128, 128);
+  x.arc(128, 128, 128, -Math.PI / 4, Math.PI / 4);
+  x.closePath();
+  x.fill();
+  x.globalCompositeOperation = 'source-over';
+  x.fillStyle = `#${color.toString(16).padStart(6, '0')}`;
+  x.fillRect(128, 108, 112, 40);
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
@@ -122,7 +136,7 @@ function buildPhone() {
   /* --- G logo --- */
   const gLogo = new THREE.Mesh(
     new THREE.PlaneGeometry(0.62, 0.62),
-    new THREE.MeshBasicMaterial({ map: makeGLogoTexture(col.gLogo), transparent: true, toneMapped: false })
+    new THREE.MeshBasicMaterial({ map: makeGLogoTexture(col.gLogo, true), transparent: true, toneMapped: false })
   );
   gLogo.position.set(0, 0.35, -D / 2 - 0.018);
   gLogo.rotation.y = Math.PI;
@@ -224,7 +238,7 @@ function buildPhone() {
   chip.position.set(-0.7, H / 2 - 2.1, 0.09);
   internals.add(chip);
   const chipLabel = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.3),
-    new THREE.MeshBasicMaterial({ map: makeGLogoTexture('rgba(255,255,255,0.9)'), transparent: true, toneMapped: false }));
+    new THREE.MeshBasicMaterial({ map: makeGLogoTexture(0xdedee5), transparent: true, toneMapped: false }));
   chipLabel.position.set(-0.7, H / 2 - 2.1, 0.145);
   internals.add(chipLabel);
   const camModule = new THREE.Mesh(new RoundedBoxGeometry(2.2, 0.8, 0.14, 2, 0.06),
@@ -344,7 +358,7 @@ function setColor(name) {
   if (!c) return;
   V.parts.frameMat.color.setHex(c.frame);
   V.parts.backMat.color.setHex(c.back);
-  V.parts.gLogo.material.map = makeGLogoTexture(c.gLogo);
+  V.parts.gLogo.material.map = makeGLogoTexture(c.gLogo, true);
   V.parts.gLogo.material.needsUpdate = true;
 }
 
