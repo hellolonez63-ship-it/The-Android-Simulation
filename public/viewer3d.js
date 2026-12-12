@@ -32,12 +32,10 @@ const V = {
 const GOOGLE_G_PATH = new Path2D(
   'M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z'
 );
-function makeGLogoTexture(color, mirroredForBack = false) {
+function makeGLogoTexture(color) {
   const c = document.createElement('canvas'); c.width = c.height = 256;
   const x = c.getContext('2d');
-  // Official Google G silhouette, rendered tone-on-tone for each Pixel finish.
-  // The rear-facing plane reverses texture X, so pre-flip its texture here.
-  if (mirroredForBack) { x.translate(256, 0); x.scale(-1, 1); }
+  // Google G silhouette, rendered tone-on-tone for each Pixel finish.
   x.fillStyle = `#${color.toString(16).padStart(6, '0')}`;
   x.save();
   x.translate(14, 14);
@@ -130,7 +128,7 @@ function buildPhone() {
   /* --- G logo --- */
   const gLogo = new THREE.Mesh(
     new THREE.PlaneGeometry(0.62, 0.62),
-    new THREE.MeshBasicMaterial({ map: makeGLogoTexture(col.gLogo, true), transparent: true, toneMapped: false })
+    new THREE.MeshBasicMaterial({ map: makeGLogoTexture(col.gLogo), transparent: true, toneMapped: false })
   );
   gLogo.position.set(0, 0.35, -D / 2 - 0.018);
   gLogo.rotation.y = Math.PI;
@@ -352,7 +350,7 @@ function setColor(name) {
   if (!c) return;
   V.parts.frameMat.color.setHex(c.frame);
   V.parts.backMat.color.setHex(c.back);
-  V.parts.gLogo.material.map = makeGLogoTexture(c.gLogo, true);
+  V.parts.gLogo.material.map = makeGLogoTexture(c.gLogo);
   V.parts.gLogo.material.needsUpdate = true;
 }
 
