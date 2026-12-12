@@ -1,6 +1,6 @@
 # The Android Simulation — Pixel 8 Pro Simulator
 
-A super high-quality Android phone simulator in the browser: realistic Pixel 8 Pro hardware, Material You dynamic colors, spring-physics gestures, 18 working apps, and a full **3D model viewer** (Three.js).
+A browser-based multi-device Android simulator with Pixel, Galaxy and Nothing device profiles, separate 3D camera/hardware designs, distinct shell styling, 18 apps, and an exploded internal 3D assembly viewer.
 
 ## Run locally
 
@@ -44,8 +44,10 @@ How it works:
 
 ## Features
 
-- 📱 Pixel 8 Pro / Galaxy S24 / Nothing Phone (2) hardware skins
-- 🧊 3D model viewer — orbit/zoom, 4 colorways, exploded view (Tensor G3 + battery), part labels, live screen mirroring
+- Device profiles: Pixel 8 Pro, Galaxy S24 Ultra, Galaxy S26 Ultra, and Nothing Phone (2)
+- 3D device viewer — per-model dimensions, camera hardware, color finishes, exploded internal assembly, component callouts, and live display mirroring
+- Internal assembly details include application processor, dual-cell battery, thermal/vapor chamber, copper spreader, wireless/NFC coils, RF shields, flex ribbon, camera carrier, USB daughterboard, speaker chamber, haptics, antenna contacts, fasteners, and model-specific modules
+- Model-specific Pixel / One UI / Nothing-inspired shell styling and launch animations; vector app and Quick Settings glyphs (no emoji app-launch icons)
 - ✨ Material You — wallpaper changes recolor the whole system
 - 📲 18 apps: Phone (live calls), Messages, Camera (saves to Photos), Clock, Calculator, Settings, Chrome, Gmail, Maps, Weather, Music, Files, Play Store, Keep, Drive, YouTube, Calendar
 - 🔔 Notification shade + Quick Settings, volume HUD, power menu, recents, screenshots

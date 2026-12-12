@@ -20,8 +20,8 @@
         <svg viewBox="0 0 24 24" width="28" height="28"><path fill="#fff" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.5 11.5 0 0 0-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
       </div>
       <div>
-        <h1>Pixel 8 Pro</h1>
-        <p>Android 15 Simulator</p>
+        <h1 id="deviceTitle">Pixel 8 Pro</h1>
+        <p id="deviceSubtitle">Android 15 · Pixel UI</p>
       </div>
     </div>
 
@@ -29,17 +29,18 @@
       <h3>Device</h3>
       <div class="btn-row">
         <button class="pill-btn active" data-model="pixel">Pixel 8 Pro</button>
-        <button class="pill-btn" data-model="galaxy">Galaxy S24</button>
-        <button class="pill-btn" data-model="nothing">Nothing Phone</button>
+        <button class="pill-btn" data-model="galaxy">Galaxy S24 Ultra</button>
+        <button class="pill-btn" data-model="s26ultra">Galaxy S26 Ultra</button>
+        <button class="pill-btn" data-model="nothing">Nothing Phone (2)</button>
       </div>
       <div class="btn-row">
         <button class="pill-btn" id="powerBtn">⏻ Power</button>
-        <button class="pill-btn" id="screenshotBtn">📸 Screenshot</button>
+        <button class="pill-btn" id="screenshotBtn"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3a2 2 0 012 2v10H2V9a2 2 0 012-2zm8 2a4 4 0 100 8 4 4 0 000-8z"/></svg> Screenshot</button>
         <button class="pill-btn" id="rotateBtn">🔄 Rotate</button>
         <button class="pill-btn" id="fsBtn">⛶ Fullscreen</button>
       </div>
       <div class="btn-row">
-        <button class="pill-btn" id="open3dBtn" style="background:linear-gradient(135deg,#7c8cf8,#b388ff);border:none;color:#fff;font-weight:500">🧊 View 3D Model</button>
+        <button class="pill-btn" id="open3dBtn" style="background:linear-gradient(135deg,#7c8cf8,#b388ff);border:none;color:#fff;font-weight:500">View detailed 3D model</button>
       </div>
     </div>
 
@@ -68,11 +69,11 @@
 
     <div class="panel-section stats">
       <h3>Device info</h3>
-      <div class="stat-row"><span>Display</span><b>6.7" LTPO OLED 120Hz</b></div>
-      <div class="stat-row"><span>Chip</span><b>Google Tensor G3</b></div>
-      <div class="stat-row"><span>RAM</span><b>12 GB</b></div>
+      <div class="stat-row"><span>Display</span><b id="statDisplay">6.7" LTPO OLED 120Hz</b></div>
+      <div class="stat-row"><span>Chip</span><b id="statChip">Google Tensor G3</b></div>
+      <div class="stat-row"><span>RAM</span><b id="statRam">12 GB</b></div>
       <div class="stat-row"><span>Battery</span><b id="statBattery">5050 mAh</b></div>
-      <div class="stat-row"><span>Android</span><b>15 (AP3A)</b></div>
+      <div class="stat-row"><span>OS</span><b id="statAndroid">Android 15 · Pixel UI</b></div>
     </div>
 
     <p class="hint">Tip: drag the phone to tilt it — it has 3D physics.</p>
@@ -103,7 +104,7 @@
               <div class="widget clock-widget" id="clockWidget">
                 <div class="cw-time" id="cwTime">9:41</div>
                 <div class="cw-date" id="cwDate">Tue, Dec 12</div>
-                <div class="cw-weather">☀️ 72° Sunny in Athens</div>
+                <div class="cw-weather"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M1 12h3m16 0h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2"/></svg> 72° Sunny in Athens</div>
               </div>
               <!-- Apps grid injected by JS -->
               <div class="app-grid" id="appGrid"></div>
@@ -111,10 +112,10 @@
             </div>
             <!-- Google search bar -->
             <div class="search-bar" id="searchBar">
-              <span class="search-icon">🔍</span>
+              <span class="search-icon"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
               <span class="search-text">Search</span>
               <span class="search-mic">🎤</span>
-              <span class="search-lens">📷</span>
+              <span class="search-lens"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3l2-2h6l2 2h3a2 2 0 012 2v10H2V9a2 2 0 012-2zm8 2a4 4 0 100 8 4 4 0 000-8z"/></svg></span>
             </div>
             <!-- Dock -->
             <div class="dock" id="dock"></div>
@@ -124,7 +125,7 @@
           <div class="app-drawer" id="appDrawer">
             <div class="drawer-handle"></div>
             <div class="drawer-search">
-              <span>🔍</span><input id="drawerSearchInput" placeholder="Search apps">
+              <span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span><input id="drawerSearchInput" placeholder="Search apps">
             </div>
             <div class="drawer-grid" id="drawerGrid"></div>
           </div>
@@ -142,9 +143,9 @@
               </div>
               <div class="qs-grid" id="qsGrid"></div>
               <div class="brightness-row">
-                <span>☀️</span>
+                <span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M1 12h3m16 0h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
                 <input type="range" id="brightnessSlider" min="20" max="100" value="85">
-                <span>🔆</span>
+                <span><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M1 12h3m16 0h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
               </div>
               <div class="notif-list" id="notifList"></div>
               <div class="shade-footer">
@@ -159,13 +160,13 @@
             <div class="lock-clock">
               <div class="lock-date" id="lockDate">Tue, Dec 12</div>
               <div class="lock-time" id="lockTime">9:41</div>
-              <div class="lock-weather">☀️ 72° · Athens</div>
+              <div class="lock-weather"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M1 12h3m16 0h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" fill="none" stroke="currentColor" stroke-width="2"/></svg> 72° · Athens</div>
             </div>
             <div class="lock-notifs" id="lockNotifs"></div>
             <div class="lock-bottom">
               <div class="lock-shortcuts">
-                <button class="lock-shortcut" id="lockFlash">🔦</button>
-                <button class="lock-shortcut" id="lockCamera">📷</button>
+                <button class="lock-shortcut" id="lockFlash" aria-label="Flashlight"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M7 2h10v5l-2 2v11l-3 2-3-2V9L7 7z"/></svg></button>
+                <button class="lock-shortcut" id="lockCamera" aria-label="Camera"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M4 7h3l2-2h6l2 2h3a2 2 0 012 2v10H2V9a2 2 0 012-2zm8 2a4 4 0 100 8 4 4 0 000-8z"/></svg></button>
               </div>
               <div class="lock-hint" id="lockHint">Swipe up to unlock</div>
               <div class="lock-fingerprint" id="lockFingerprint">
@@ -179,7 +180,7 @@
             <div class="boot-logo">
               <svg viewBox="0 0 24 24" width="72" height="72"><path fill="#fff" d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.5 11.5 0 0 0-8.94 0L5.65 5.67c-.19-.29-.58-.38-.87-.2-.28.18-.37.54-.22.83L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
             </div>
-            <div class="boot-text">Google</div>
+            <div class="boot-text" id="bootText">Google</div>
             <div class="boot-bar"><div class="boot-bar-fill" id="bootBarFill"></div></div>
             <div class="boot-powered">Powered by Android</div>
           </div>
@@ -210,7 +211,7 @@
 
           <!-- Volume HUD -->
           <div class="volume-hud" id="volumeHud">
-            <span class="vh-icon" id="vhIcon">🔊</span>
+            <span class="vh-icon" id="vhIcon"><svg class="ui-icon" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z"/><path d="M16 9a5 5 0 010 6m3-9a9 9 0 010 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></span>
             <div class="vh-bar"><div class="vh-fill" id="vhFill"></div></div>
             <span class="vh-pct" id="vhPct">70%</span>
           </div>
@@ -265,29 +266,33 @@
   <div class="viewer3d" id="viewer3d">
     <canvas id="viewerCanvas"></canvas>
     <div class="v3-topbar">
-      <div class="v3-title">🧊 Pixel 8 Pro <span>· 3D Model</span></div>
-      <button class="pill-btn" id="close3dBtn">✕ Close</button>
+      <div class="v3-title" id="v3Title">Pixel 8 Pro <span>· 3D Model</span></div>
+      <button class="pill-btn" id="close3dBtn">Close</button>
     </div>
     <div class="v3-labels" id="v3Labels"></div>
     <div class="v3-controls">
       <div class="v3-group">
-        <span class="v3-cap">Color</span>
-        <div class="v3-swatches" id="v3Swatches">
-          <button data-c="obsidian" class="active" style="background:#232326" title="Obsidian"></button>
-          <button data-c="porcelain" style="background:#e8e2d5" title="Porcelain"></button>
-          <button data-c="bay" style="background:#a8c8e0" title="Bay"></button>
-          <button data-c="mint" style="background:#c8ecd4" title="Mint"></button>
-        </div>
+        <span class="v3-cap">Phone model</span>
+        <select id="v3DeviceSelect" aria-label="Choose 3D phone model">
+          <option value="pixel">Pixel 8 Pro</option>
+          <option value="galaxy">Galaxy S24 Ultra</option>
+          <option value="s26ultra">Galaxy S26 Ultra</option>
+          <option value="nothing">Nothing Phone (2)</option>
+        </select>
+      </div>
+      <div class="v3-group">
+        <span class="v3-cap">Finish</span>
+        <div class="v3-swatches" id="v3Swatches"></div>
       </div>
       <div class="v3-group">
         <span class="v3-cap">Exploded view</span>
         <input type="range" id="v3Explode" min="0" max="100" value="0">
       </div>
       <div class="v3-group v3-toggles">
-        <button class="pill-btn active" id="v3Rotate">⟳ Auto-rotate</button>
-        <button class="pill-btn active" id="v3LabelsBtn">🏷️ Labels</button>
-        <button class="pill-btn active" id="v3Live">📺 Live screen</button>
-        <button class="pill-btn" id="v3Reset">🎯 Reset view</button>
+        <button class="pill-btn active" id="v3Rotate">Auto-rotate</button>
+        <button class="pill-btn active" id="v3LabelsBtn">Component labels</button>
+        <button class="pill-btn active" id="v3Live">Live display</button>
+        <button class="pill-btn" id="v3Reset">Reset view</button>
       </div>
     </div>
     <p class="v3-hint">Drag to rotate · Scroll to zoom · Right-drag to pan</p>
@@ -296,7 +301,7 @@
   <!-- Screenshot preview modal -->
   <div class="shot-modal" id="shotModal">
     <div class="shot-card">
-      <h3>📸 Screenshot saved</h3>
+      <h3>Screenshot saved</h3>
       <canvas id="shotCanvas" width="412" height="915"></canvas>
       <button class="pill-btn" id="shotClose">Done</button>
     </div>
